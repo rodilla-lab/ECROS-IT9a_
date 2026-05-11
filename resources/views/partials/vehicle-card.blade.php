@@ -6,14 +6,17 @@
         default => 'status-maintenance',
     };
 
-    $carImage = match (true) {
-        str_contains(strtolower($vehicle->name), 'nissan leaf') => asset('images/vehicles/nissan-leaf.png'),
-        str_contains(strtolower($vehicle->name), 'tesla model 3') => asset('images/vehicles/tesla-model-3.png'),
-        str_contains(strtolower($vehicle->name), 'hyundai kona') => asset('images/vehicles/hyundai-kona.png'),
-        str_contains(strtolower($vehicle->name), 'byd dolphin') => asset('images/vehicles/byd-dolphin.png'),
-        str_contains(strtolower($vehicle->name), 'mg4') => asset('images/vehicles/mg4-electric.png'),
-        default => 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&q=80&w=600',
-    };
+    // Checks the database for an uploaded image first, then falls back to defaults
+    $carImage = $vehicle->image_url 
+        ? asset('storage/' . $vehicle->image_url) 
+        : match (true) {
+            str_contains(strtolower($vehicle->name), 'nissan leaf') => asset('images/vehicles/nissan-leaf.png'),
+            str_contains(strtolower($vehicle->name), 'tesla model 3') => asset('images/vehicles/tesla-model-3.png'),
+            str_contains(strtolower($vehicle->name), 'hyundai kona') => asset('images/vehicles/hyundai-kona.png'),
+            str_contains(strtolower($vehicle->name), 'byd dolphin') => asset('images/vehicles/byd-dolphin.png'),
+            str_contains(strtolower($vehicle->name), 'mg4') => asset('images/vehicles/mg4-electric.png'),
+            default => 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&q=80&w=600',
+        };
 @endphp
 
 <article class="vehicle-card">

@@ -70,6 +70,7 @@
 
         <div class="cards-grid--vehicles">
             @forelse ($vehicles as $vehicle)
+                <!-- This line right here is what passes the single $vehicle to the card -->
                 @include('partials.vehicle-card', ['vehicle' => $vehicle])
             @empty
                 <div class="panel" style="grid-column: 1 / -1; padding: 64px; text-align: center;">

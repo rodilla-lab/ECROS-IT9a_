@@ -200,33 +200,40 @@
 
             <div class="main-content-wrap" style="height: 100vh; overflow-y: auto;">
 
-                <header class="main-header">
-
-                    <div class="search-bar">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-
-                        <input type="text" placeholder="Search vehicles, bookings, or customers...">
-                    </div>
-
-                   <div class="header-actions" style="display: flex; align-items: center; gap: 20px;">
-    <!-- Wrapped in a link tag to handle the redirect -->
-    <a href="{{ route('admin.maintenance') }}" class="btn-icon notification-btn" title="View Maintenance">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
-            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+               <header class="main-header">
+    <!-- Changed the div to a form that sends a GET request -->
+    <form action="{{ route('global.search') }}" method="GET" class="search-bar" style="display: flex; align-items: center; width: 100%; max-width: 400px; gap: 8px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
+
+        <!-- Added name="q" and value retention -->
+        <input 
+            type="text" 
+            name="q" 
+            value="{{ request('q') }}" 
+            placeholder="Search vehicles, bookings, or customers..." 
+            style="border: none; background: transparent; outline: none; width: 100%;"
+        >
         
-        <!-- Optional: Add a small red dot if there are active maintenance tasks -->
-        <span style="position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: var(--danger); border-radius: 50%; border: 2px solid white;"></span>
-    </a>
-                        @if($authUser?->isAdmin())
-                            <a href="{{ route('admin.vehicles.create') }}" class="btn btn-primary btn-primary--compact">+ Add Vehicle</a>
-                        @endif
+        <!-- Hidden button so 'Enter' key triggers the search -->
+        <button type="submit" style="display: none;"></button>
+    </form>
 
-                    </div>
+    <div class="header-actions" style="display: flex; align-items: center; gap: 20px;">
+        <a href="{{ route('admin.maintenance') }}" class="btn-icon notification-btn" title="View Maintenance">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+            </svg>
+            <span style="position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: var(--danger); border-radius: 50%; border: 2px solid white;"></span>
+        </a>
 
-                </header>
-
+        @if($authUser?->isAdmin())
+            <a href="{{ route('admin.vehicles.create') }}" class="btn btn-primary btn-primary--compact">+ Add Vehicle</a>
+        @endif
+    </div>
+</header>
                 <main class="page-content">
                     @yield('content')
                 </main>

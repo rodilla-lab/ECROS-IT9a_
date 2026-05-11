@@ -11,7 +11,16 @@
                 <p class="lead">Register a new electric vehicle into the ECROS fleet.</p>
             </div>
         </div>
-
+@if ($errors->any())
+    <div style="background: #fef2f2; border: 1px solid #ef4444; color: #b91c1c; padding: 16px; border-radius: 12px; margin-bottom: 24px;">
+        <strong style="display: block; margin-bottom: 8px;">Registration failed:</strong>
+        <ul style="margin: 0; padding-left: 20px; font-size: 0.9rem;">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
         <form action="{{ route('admin.vehicles.store') }}" method="POST" enctype="multipart/form-data" class="panel" style="padding: 40px; display: grid; gap: 40px;">
             @csrf
             

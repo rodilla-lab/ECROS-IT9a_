@@ -18,6 +18,7 @@ class Vehicle extends Model
         'year',
         'plate_number',
         'status',
+        'image_url',
         'battery_soc',
         'battery_health',
         'estimated_range_km',

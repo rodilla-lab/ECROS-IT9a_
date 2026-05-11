@@ -8,14 +8,17 @@
         $latestCharging = $vehicle->chargingSessions->first();
         $telemetry = $vehicle->telemetry_summary;
 
-        $carImage = match (true) {
-            str_contains(strtolower($vehicle->name), 'nissan leaf') => asset('images/vehicles/nissan-leaf.png'),
-            str_contains(strtolower($vehicle->name), 'tesla model 3') => asset('images/vehicles/tesla-model-3.png'),
-            str_contains(strtolower($vehicle->name), 'hyundai kona') => asset('images/vehicles/hyundai-kona.png'),
-            str_contains(strtolower($vehicle->name), 'byd dolphin') => asset('images/vehicles/byd-dolphin.png'),
-            str_contains(strtolower($vehicle->name), 'mg4') => asset('images/vehicles/mg4-electric.png'),
-            default => 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&q=80&w=600',
-        };
+        // Uses the uploaded image if it exists, otherwise falls back to defaults
+        $carImage = $vehicle->image_url 
+            ? asset('storage/' . $vehicle->image_url) 
+            : match (true) {
+                str_contains(strtolower($vehicle->name), 'nissan leaf') => asset('images/vehicles/nissan-leaf.png'),
+                str_contains(strtolower($vehicle->name), 'tesla model 3') => asset('images/vehicles/tesla-model-3.png'),
+                str_contains(strtolower($vehicle->name), 'hyundai kona') => asset('images/vehicles/hyundai-kona.png'),
+                str_contains(strtolower($vehicle->name), 'byd dolphin') => asset('images/vehicles/byd-dolphin.png'),
+                str_contains(strtolower($vehicle->name), 'mg4') => asset('images/vehicles/mg4-electric.png'),
+                default => 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&q=80&w=600',
+            };
     @endphp
 
     <div class="detail-hero-modern">
@@ -24,7 +27,7 @@
                 <span style="display: block; width: 8px; height: 8px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 10px #22c55e;"></span>
                 360° Interactive Visualizer
             </div>
-            <img src="{{ $carImage }}" alt="{{ $vehicle->name }}" class="detail-car-image" id="interactive-car">
+            <img src="{{ $carImage }}" alt="{{ $vehicle->name }}" class="detail-car-image" id="interactive-car" style="width: 100%; height: 100%; object-fit: cover;">
             <div style="position: absolute; bottom: 24px; color: var(--muted); font-size: 0.75rem; font-weight: 600; display: flex; align-items: center; gap: 8px;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
                 Move mouse to rotate view
@@ -197,6 +200,7 @@
                 @endif
             </div>
         </div>
+
     <script>
         const visualizer = document.getElementById('vehicle-visualizer');
         const car = document.getElementById('interactive-car');
